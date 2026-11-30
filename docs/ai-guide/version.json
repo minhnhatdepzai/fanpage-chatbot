@@ -1,0 +1,7 @@
+{
+  "name": "fanpage-chatbot AI Fieldnotes",
+  "version": "2026.11.30.1",
+  "sourceReviewedAt": "2026-11-30",
+  "sourceReviewedCommit": "50e9956fd306e9a50367242697e3a75902331231",
+  "features": ["rag", "llm", "langgraph", "langfuse", "8-walkthroughs", "48-interview-questions", "synthetic-labs"]
+}

@@ -54,3 +54,6 @@ evaluation/results/
 
 # --- Node ---
 node_modules/
+
+# Local evidence for the public AI study guide
+output/playwright/ai-guide/

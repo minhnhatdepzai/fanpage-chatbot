@@ -1,0 +1,87 @@
+name: Publish AI fieldnotes to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/ai-guide/**
+      - .github/workflows/ai-guide-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fanpage-ai-guide-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout only the guide
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/ai-guide
+
+      - name: Validate and package public assets
+        shell: bash
+        run: |
+          node --check docs/ai-guide/content.js
+          node --check docs/ai-guide/guide.js
+          node --check docs/ai-guide/deploy-pages.mjs
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import xml.etree.ElementTree as ET
+
+          source = Path('docs/ai-guide')
+          output = Path('_site')
+          output.mkdir()
+          public_files = (
+              'index.html', 'guide.css', 'content.js', 'guide.js',
+              'architecture.svg', 'architecture.png',
+          )
+          for name in public_files:
+              path = source / name
+              assert path.is_file() and not path.is_symlink(), name
+              shutil.copyfile(path, output / name)
+          ET.parse(source / 'architecture.svg')
+          manifest = json.loads((source / 'version.json').read_text())
+          manifest['sourceCommit'] = os.environ['GITHUB_SHA']
+          manifest['sha256'] = {
+              name: hashlib.sha256((output / name).read_bytes()).hexdigest()
+              for name in public_files
+          }
+          (output / 'version.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          (output / '.nojekyll').touch()
+          print('Public package:', ', '.join(sorted(p.name for p in output.iterdir())))
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Upload public package
+        id: upload
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+
+      - name: Deploy the uploaded artifact
+        id: deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: node docs/ai-guide/deploy-pages.mjs

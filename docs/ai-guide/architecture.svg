@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">fanpage-chatbot — RAG, LLM, LangGraph và Langfuse</title>
+  <desc id="arch-desc">Messenger hoặc widget gửi tin tới FastAPI, PostgreSQL giữ inbound và hàng đợi bền vững, worker chạy LangGraph. Trong nhánh cần model, choose_response lấy nguồn từ YAML, tài liệu pgvector và web theo policy; call_model nhận prompt; check_output và prepare_result chuẩn bị kết quả. Worker lưu quyết định và outbox trước Send API hoặc widget. Langfuse quan sát từng turn khi được bật; mặc định tắt và không gửi nội dung. RRF tài liệu hiện chỉ duyệt tập vector, không giữ lexical-only.</desc>
+  <defs><marker id="fp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 8 5 0 9" fill="none" stroke="#62627a" stroke-width="1.5"/></marker></defs>
+  <style>text{font-family:Arial,Helvetica,sans-serif;fill:#24243a}.heading{font-size:18px;font-weight:700}.body{font-size:15px}.note{font-size:12px;fill:#62627a}.label{font-size:11px;letter-spacing:1px;fill:#5b46ae}.box{fill:#fff;stroke:#c9c4d8;stroke-width:1}.edge{fill:none;stroke:#62627a;stroke-width:1.3;marker-end:url(#fp-arrow)}.response{fill:none;stroke:#5b46ae;stroke-width:1.3;marker-end:url(#fp-arrow)}</style>
+  <rect width="1280" height="700" fill="#fff"/>
+  <text class="label" x="24" y="26">01 / TIẾP NHẬN VÀ ĐIỀU PHỐI</text>
+  <rect class="box" x="24" y="46" width="252" height="94" rx="4"/><text class="heading" x="44" y="78">Messenger / Widget</text><text class="body" x="44" y="104">→ FastAPI nhận tin</text><text class="note" x="44" y="125">Kiểm sự kiện / phiên, ghi inbound</text>
+  <path class="edge" d="M276 93H316"/>
+  <rect class="box" x="322" y="46" width="274" height="94" rx="4"/><text class="heading" x="342" y="78">PostgreSQL</text><text class="body" x="342" y="104">Queue bền vững + lịch sử</text><text class="note" x="342" y="125">Công việc không chỉ nằm trong RAM</text>
+  <path class="edge" d="M596 93H636"/>
+  <rect class="box" x="642" y="46" width="250" height="94" rx="4"/><text class="heading" x="662" y="78">Worker</text><text class="body" x="662" y="104">Lease · turn_id · retry</text><text class="note" x="662" y="125">Giữ thứ tự theo cuộc hội thoại</text>
+  <path class="edge" d="M892 93H932"/>
+  <rect x="938" y="46" width="318" height="94" rx="4" fill="#eee9ff" stroke="#5b46ae"/><text class="heading" x="958" y="78">LangGraph</text><text class="body" x="958" y="104">State · nhánh · checkpoint</text><text class="note" x="958" y="125">Handoff / template có thể bỏ qua LLM</text>
+  <rect x="12" y="192" width="1256" height="274" rx="4" fill="#f8f7fc" stroke="#e5e2ee"/>
+  <path class="edge" d="M1097 140V172H20V330H26"/>
+  <text class="label" x="32" y="216">02 / NHÁNH CẦN KIẾN THỨC VÀ LLM BÊN TRONG GRAPH</text>
+  <rect class="box" x="32" y="234" width="368" height="208" rx="4"/>
+  <text class="heading" x="52" y="268">RAG / choose_response</text><text class="body" x="52" y="300">YAML + PDF/DOCX + web theo policy</text><text class="body" x="52" y="326">Query → tìm → lọc quyền → chọn nguồn</text><text class="note" x="52" y="354">PDF: OCR → chunk 900/150 → embedding</text><text class="note" x="52" y="376">1024 chiều → pgvector / HNSW</text><text class="note" x="52" y="402">RRF hiện tại chỉ duyệt ứng viên vector</text><text class="note" x="52" y="425">Strict thiếu nguồn → có thể đi câu mẫu</text>
+  <path class="edge" d="M400 330H450"/>
+  <rect class="box" x="456" y="234" width="368" height="208" rx="4"/>
+  <text class="heading" x="476" y="268">LLM / call_model</text><text class="body" x="476" y="300">Policy + history + nguồn + câu hỏi</text><text class="body" x="476" y="326">Provider → Qwen / cấu hình runtime</text><text class="note" x="476" y="354">Sinh draft; giữ token / model / latency</text><text class="note" x="476" y="376">Giới hạn context, output và deadline</text><text class="note" x="476" y="402">RAG không cập nhật trọng số model</text><text class="note" x="476" y="425">Adapter có tác dụng khi thật sự được nạp</text>
+  <path class="edge" d="M824 330H874"/>
+  <rect class="box" x="880" y="234" width="368" height="208" rx="4"/>
+  <text class="heading" x="900" y="268">Guard / prepare_result</text><text class="body" x="900" y="300">Kiểm output, URL và citation</text><text class="body" x="900" y="326">→ action · reply_parts · outcome</text><text class="note" x="900" y="354">Nguồn hợp lệ không chứng minh mọi claim</text><text class="note" x="900" y="376">Cần đánh giá correctness / faithfulness</text><text class="note" x="900" y="402">END của graph chưa có nghĩa đã gửi tin</text><text class="note" x="900" y="425">Checkpoint không tạo exactly-once ra ngoài</text>
+  <path class="response" d="M1064 466V492"/>
+  <rect x="32" y="500" width="1216" height="66" rx="4" fill="#eee9ff" stroke="#e5e2ee"/><text class="heading" x="52" y="528">Worker lưu quyết định → outbox / gửi có kiểm soát → Meta Send API hoặc Widget</text><text class="note" x="52" y="551">Theo dõi lease, retry, từng phần tin và outcome. Acknowledge, có draft, đã gửi và người dùng đã đọc là các trạng thái khác nhau.</text>
+  <path d="M1064 566V590" fill="none" stroke="#62627a" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="32" y="596" width="1216" height="72" rx="4" fill="#fff" stroke="#c9c4d8" stroke-dasharray="5 4"/>
+  <text class="heading" x="52" y="624">Langfuse / quan sát quanh một turn · tùy chọn</text><text class="note" x="52" y="649">Root chain → retriever / generation / guardrail / tool · token, latency, prompt version, feedback. Mặc định tắt; capture content mặc định tắt.</text>
+  <text class="note" x="32" y="691">fanpage-chatbot · Source đọc ngày 30/11/2026 · Sơ đồ giải thích đã lược giản; không phải benchmark hay bằng chứng runtime đang chạy.</text>
+</svg>

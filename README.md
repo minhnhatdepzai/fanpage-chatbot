@@ -16,6 +16,15 @@ câu hỏi kiến thức không có nguồn thì bị gắn ghi chú "chưa có 
 
 Tiến độ chi tiết và việc còn dở: [docs/progress.md](docs/progress.md). Môi trường máy: [docs/environment-report.md](docs/environment-report.md).
 
+**Sổ tay RAG · LLM · LangGraph · Langfuse:**
+[Mở trang công khai](https://minhnhatdepzai.github.io/fanpage-chatbot/) hoặc
+[bản HTML offline](docs/ai-guide/index.html). Có tám luồng chuyển động, ví dụ
+đầu vào/đầu ra, lab RRF và quyền nguồn, graph phân nhánh/checkpoint, đọc trace
+Langfuse và 48 câu hỏi phỏng vấn đào sâu. Các lab dùng dữ liệu giả, phân biệt
+code đang có với kiến trúc đề xuất và không gọi model/tài khoản Langfuse thật.
+GitHub Actions chỉ phát hành các file tĩnh của guide; xem
+[cách cập nhật và phạm vi kiểm chứng](docs/ai-guide/README.md).
+
 **Phạm vi sản phẩm:** repository này phục vụ chatbot Messenger/website và các trang học Toán, Ngữ văn, Tiếng Anh.
 Nó **không có AI thử đồ**: không nhận ảnh người cùng ảnh quần áo để ghép trang phục, không có mô hình virtual try-on
 hay endpoint sinh ảnh người mặc đồ. Computer vision trong dự án dùng để **đọc chữ, nhận diện đồ vật và hiểu nội dung ảnh**;
