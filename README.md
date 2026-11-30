@@ -26,6 +26,9 @@ code đang có với kiến trúc đề xuất và không gọi model/tài kho�
 GitHub Actions chỉ phát hành các file tĩnh của guide; xem
 [cách cập nhật và phạm vi kiểm chứng](docs/ai-guide/README.md).
 
+**Sơ đồ chung toàn hệ thống:** [mở bản lớn tương tác](https://minhnhatdepzai.github.io/fanpage-chatbot/full-flow.html)
+hoặc tải [PNG](docs/ai-guide/full-flow.png) / [SVG](docs/ai-guide/full-flow.svg).
+
 **Phạm vi sản phẩm:** repository này phục vụ chatbot Messenger/website và các trang học Toán, Ngữ văn, Tiếng Anh.
 Nó **không có AI thử đồ**: không nhận ảnh người cùng ảnh quần áo để ghép trang phục, không có mô hình virtual try-on
 hay endpoint sinh ảnh người mặc đồ. Computer vision trong dự án dùng để **đọc chữ, nhận diện đồ vật và hiểu nội dung ảnh**;

@@ -1,0 +1,1088 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "fanpage-chatbot · Một luồng chung từ dữ liệu đến câu trả lời",
+    "locale": "vi",
+    "translations": {
+      "page.title": "{title}",
+      "diagram.description.workflow": "Sơ đồ toàn bộ luồng RAG của fanpage-chatbot, đã lược giản từ mã nguồn.",
+      "node.focus": "Xem {label}",
+      "node.focus.detail": "Xem {label}, {detail}",
+      "node.context.workflow": "Bước trong luồng",
+      "legend.title": "Chú giải",
+      "legend.workflow.frontend": "Giao diện",
+      "legend.workflow.backend": "Xử lý",
+      "legend.workflow.security": "Điều kiện / kiểm tra",
+      "legend.workflow.messagebus": "Việc nền / giao tin",
+      "legend.workflow.database": "Dữ liệu",
+      "legend.workflow.cloud": "Dịch vụ model",
+      "legend.workflow.external": "Đầu vào",
+      "viewer.toolbar.actions": "Thao tác sơ đồ",
+      "viewer.theme.toggle.title": "Đổi sáng / tối (T)",
+      "viewer.theme.toggle": "Đổi giao diện sáng tối",
+      "viewer.theme.dark": "Tối",
+      "viewer.theme.light": "Sáng",
+      "viewer.motion.live": "Chạy luồng",
+      "viewer.motion.still": "Dừng",
+      "viewer.motion.pause": "Dừng chuyển động",
+      "viewer.motion.resume": "Chạy chuyển động",
+      "viewer.motion.reduced": "Dừng theo cài đặt giảm chuyển động",
+      "viewer.motion.hidden": "Đã dừng khi ẩn trang",
+      "viewer.present.enter": "Xem toàn màn hình",
+      "viewer.present.enter.title": "Toàn màn hình (F)",
+      "viewer.present.exit": "Thoát toàn màn hình",
+      "viewer.present.exit.title": "Thoát (F hoặc Escape)",
+      "viewer.present.present": "Toàn màn hình",
+      "viewer.present.exit.label": "Thoát",
+      "viewer.export.button": "Tải sơ đồ",
+      "viewer.export.button.title": "Tải ảnh hoặc SVG (E)",
+      "viewer.export.diagram": "Xuất sơ đồ",
+      "viewer.export.menu": "Tải sơ đồ",
+      "viewer.export.subtitle": "Ảnh và tệp có thể chia sẻ",
+      "viewer.export.share": "Chia sẻ",
+      "viewer.export.raster": "Ảnh",
+      "viewer.export.vectorMotion": "SVG và chuyển động",
+      "viewer.export.vectorMotion.heading": "SVG và chuyển động",
+      "viewer.export.editable": "Vector có thể chỉnh sửa",
+      "viewer.export.svg.light": "SVG · nền sáng",
+      "viewer.export.svg.dark": "SVG · nền tối",
+      "viewer.export.svg.auto": "SVG · tự động",
+      "viewer.export.motion6s": "Chuyển động 6 giây",
+      "viewer.guide.title": "Khám phá luồng",
+      "viewer.guide.eyebrow": "Hướng dẫn",
+      "viewer.guide.close": "Đóng hướng dẫn",
+      "viewer.guide.actions": "Cách khám phá sơ đồ",
+      "viewer.guide.find": "Tìm một bước",
+      "viewer.guide.find.hint": "Tìm theo tên, vai trò hoặc ID.",
+      "viewer.guide.route": "Theo một đường đi",
+      "viewer.nav.controls": "Điều khiển sơ đồ",
+      "viewer.nav.route": "Theo đường mũi tên",
+      "viewer.nav.route.title": "Theo đường đi (R)",
+      "viewer.nav.route.short": "LUỒNG",
+      "viewer.nav.radar": "Mở bản đồ nhỏ",
+      "viewer.nav.radar.title": "Bản đồ nhỏ (M)",
+      "viewer.nav.radar.short": "BẢN ĐỒ",
+      "viewer.nav.lens": "Xem theo vai trò",
+      "viewer.nav.lens.title": "Vai trò (L)",
+      "viewer.nav.lens.short": "VAI TRÒ",
+      "viewer.nav.find": "Tìm bước",
+      "viewer.nav.find.title": "Tìm bước (/)",
+      "viewer.nav.guide": "Mở hướng dẫn",
+      "viewer.nav.guide.title": "Hướng dẫn (?)",
+      "viewer.nav.zoomOut": "Thu nhỏ",
+      "viewer.nav.zoomOut.title": "Thu nhỏ (-)",
+      "viewer.nav.zoomIn": "Phóng to",
+      "viewer.nav.zoomIn.title": "Phóng to (+)",
+      "viewer.nav.reset": "Về góc nhìn ban đầu",
+      "viewer.nav.reset.title": "Về đầu (0)",
+      "viewer.nav.read": "ĐỌC",
+      "viewer.nav.level.map": "TỔNG THỂ",
+      "viewer.nav.level.read": "ĐỌC",
+      "viewer.nav.level.full": "CHI TIẾT",
+      "viewer.nav.level.auto": "TỰ ĐỘNG",
+      "viewer.outline.title": "Danh sách các bước",
+      "viewer.rail.show": "Ghi chú và danh sách",
+      "viewer.rail.controls": "Bảng bên",
+      "viewer.rail.collapse": "Thu bảng bên",
+      "viewer.rail.bottom": "Đưa ghi chú xuống dưới",
+      "viewer.rail.right": "Đưa ghi chú sang phải",
+      "viewer.common.copied": "Đã sao chép",
+      "viewer.common.copyFailed": "Chưa sao chép được",
+      "viewer.common.copyLink": "Chép liên kết",
+      "viewer.common.clear": "Xóa lựa chọn",
+      "viewer.common.close": "Đóng",
+      "viewer.kind.frontend": "Giao diện",
+      "viewer.kind.backend": "Xử lý",
+      "viewer.kind.database": "Dữ liệu",
+      "viewer.kind.cloud": "Dịch vụ model",
+      "viewer.kind.security": "Kiểm tra",
+      "viewer.kind.messagebus": "Việc nền",
+      "viewer.kind.external": "Đầu vào",
+      "viewer.kind.node": "Bước"
+    },
+    "quality_profile": "showcase",
+    "output": "docs/ai-guide/full-flow.html",
+    "repository": {
+      "url": "https://github.com/minhnhatdepzai/fanpage-chatbot.git",
+      "revision": "50e9956fd306e9a50367242697e3a75902331231",
+      "provider": "github",
+      "link_mode": "web"
+    },
+    "views": [
+      {
+        "id": "normal",
+        "label": "Tin nhắn → đáp án",
+        "focus": [
+          "user",
+          "api",
+          "queue",
+          "worker",
+          "run",
+          "load",
+          "handoff",
+          "history",
+          "choose",
+          "retrieve",
+          "gate",
+          "prompt",
+          "llm",
+          "guard",
+          "result",
+          "action",
+          "outbox",
+          "send",
+          "display"
+        ],
+        "note": "Đi theo mũi tên; RAG và ghép prompt là bước bên trong node hiện có."
+      },
+      {
+        "id": "preparation",
+        "label": "Chuẩn bị nguồn",
+        "focus": [
+          "documents",
+          "parse",
+          "chunk",
+          "embed",
+          "corpus",
+          "retrieve"
+        ],
+        "note": "Nạp khi tài liệu thay đổi, không phải huấn luyện lại LLM."
+      },
+      {
+        "id": "branches",
+        "label": "Nhánh không gọi LLM",
+        "focus": [
+          "handoff",
+          "choose",
+          "gate",
+          "template",
+          "result",
+          "action",
+          "none"
+        ],
+        "note": "Đã handoff: không gửi. Thiếu nguồn/strict: câu mẫu, không đoán."
+      },
+      {
+        "id": "observability",
+        "label": "Lưu tiến trình và quan sát",
+        "focus": [
+          "run",
+          "checkpoint",
+          "worker",
+          "trace",
+          "observations",
+          "feedback"
+        ],
+        "note": "Checkpoint, outbox và trace có mục đích khác nhau."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "ingest",
+      "label": "A · CHUẨN BỊ NGUỒN — khi nạp / cập nhật tài liệu"
+    },
+    {
+      "id": "intake",
+      "label": "B · NHẬN TIN VÀ BẮT ĐẦU XỬ LÝ"
+    },
+    {
+      "id": "observe",
+      "label": "F · QUAN SÁT QUANH TURN — tùy chọn, không phải bước cuối bắt buộc"
+    },
+    {
+      "id": "runtime",
+      "label": "B2 · KHỞI CHẠY / KHÔI PHỤC GRAPH — checkpoint là tùy cấu hình"
+    },
+    {
+      "id": "graph",
+      "label": "C · LANGGRAPH — nạp state, chọn nhánh và RAG"
+    },
+    {
+      "id": "fallback",
+      "label": "C2 · NHÁNH DÙNG CÂU MẪU — không cần model"
+    },
+    {
+      "id": "answer",
+      "label": "D · VIẾT VÀ KIỂM ĐÁP ÁN — nhánh cần LLM"
+    },
+    {
+      "id": "delivery",
+      "label": "E · GIAO PHẢN HỒI HOẶC KHÔNG GỬI"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "documents",
+      "lane": "ingest",
+      "col": 0,
+      "type": "external",
+      "label": "Tài liệu được phép",
+      "sublabel": "PDF / DOCX",
+      "tag": "A · nạp / cập nhật",
+      "sources": [
+        {
+          "path": "app/rag/ingest.py",
+          "line": 30,
+          "end_line": 60
+        }
+      ]
+    },
+    {
+      "id": "parse",
+      "lane": "ingest",
+      "col": 1,
+      "type": "backend",
+      "label": "Đọc chữ / OCR",
+      "sublabel": "Lấy nội dung trang",
+      "tag": "Scan cần OCR phù hợp",
+      "sources": [
+        {
+          "path": "app/rag/ingest.py",
+          "line": 37,
+          "end_line": 55
+        }
+      ]
+    },
+    {
+      "id": "chunk",
+      "lane": "ingest",
+      "col": 2,
+      "type": "backend",
+      "label": "Chia đoạn",
+      "sublabel": "900 ký tự / lặp 150",
+      "tag": "Mặc định; không phải token",
+      "sources": [
+        {
+          "path": "app/rag/ingest.py",
+          "line": 62,
+          "end_line": 64
+        },
+        {
+          "path": "app/rag/parsing.py",
+          "line": 169,
+          "end_line": 207
+        }
+      ]
+    },
+    {
+      "id": "embed",
+      "lane": "ingest",
+      "col": 3,
+      "type": "backend",
+      "label": "Tạo embedding",
+      "sublabel": "Chữ → vector số",
+      "tag": "Không huấn luyện LLM",
+      "sources": [
+        {
+          "path": "app/rag/ingest.py",
+          "line": 65,
+          "end_line": 80
+        }
+      ]
+    },
+    {
+      "id": "corpus",
+      "lane": "ingest",
+      "col": 4,
+      "type": "database",
+      "label": "Kho pgvector",
+      "sublabel": "Chữ + vector + quyền",
+      "tag": "Có model / phiên bản nguồn",
+      "sources": [
+        {
+          "path": "app/rag/ingest.py",
+          "line": 70,
+          "end_line": 84
+        },
+        {
+          "path": "app/rag/store.py",
+          "line": 194,
+          "end_line": 229
+        }
+      ]
+    },
+    {
+      "id": "other_sources",
+      "lane": "ingest",
+      "col": 5,
+      "type": "backend",
+      "label": "YAML / web",
+      "sublabel": "Nguồn khác theo policy",
+      "tag": "Web không mặc định cho mọi tin",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 653,
+          "end_line": 722
+        }
+      ]
+    },
+    {
+      "id": "user",
+      "lane": "intake",
+      "col": 0,
+      "type": "frontend",
+      "label": "Khách gửi tin",
+      "sublabel": "Messenger / widget",
+      "tag": "B · khi có câu hỏi",
+      "sources": [
+        {
+          "path": "app/api/webhook.py",
+          "line": 1,
+          "end_line": 8
+        },
+        {
+          "path": "app/web/static/widget.js",
+          "line": 1,
+          "end_line": 20
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "lane": "intake",
+      "col": 1,
+      "type": "security",
+      "label": "API nhận tin",
+      "sublabel": "Xác minh sự kiện / phiên",
+      "tag": "Messenger kiểm chữ ký",
+      "sources": [
+        {
+          "path": "app/api/webhook.py",
+          "line": 57,
+          "end_line": 95
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "lane": "intake",
+      "col": 2,
+      "type": "database",
+      "label": "Ghi tin + queue",
+      "sublabel": "PostgreSQL bền vững",
+      "tag": "ACK sau ghi; chưa phải đáp án",
+      "sources": [
+        {
+          "path": "app/api/webhook.py",
+          "line": 76,
+          "end_line": 95
+        },
+        {
+          "path": "app/storage/repository.py",
+          "line": 96,
+          "end_line": 125
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "lane": "intake",
+      "col": 3,
+      "type": "messagebus",
+      "label": "Worker nhận việc",
+      "sublabel": "Giữ lease / turn / retry",
+      "tag": "Queue wait khác model time",
+      "sources": [
+        {
+          "path": "app/workers/processor.py",
+          "line": 104,
+          "end_line": 150
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "lane": "runtime",
+      "col": 0,
+      "type": "backend",
+      "label": "Chạy / resume turn",
+      "sublabel": "LangGraph runtime",
+      "tag": "Cùng thread của turn",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1273,
+          "end_line": 1292
+        }
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "lane": "runtime",
+      "col": 1,
+      "type": "database",
+      "label": "Checkpoint",
+      "sublabel": "thread = turn:{turn_id}",
+      "tag": "Có saver mới lưu / khôi phục",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1273,
+          "end_line": 1292
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "lane": "graph",
+      "col": 0,
+      "type": "backend",
+      "label": "Nạp trạng thái",
+      "sublabel": "load_state",
+      "tag": "Lịch sử từ store riêng",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 208,
+          "end_line": 227
+        },
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1253,
+          "end_line": 1265
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "lane": "graph",
+      "col": 1,
+      "type": "security",
+      "label": "Nhân viên tiếp quản?",
+      "sublabel": "check_handoff",
+      "tag": "Đã bật → route stop",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 242,
+          "end_line": 265
+        },
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1244,
+          "end_line": 1266
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "lane": "graph",
+      "col": 2,
+      "type": "backend",
+      "label": "Chuẩn bị lịch sử",
+      "sublabel": "prepare_history",
+      "tag": "Chọn ngữ cảnh cần dùng",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1253,
+          "end_line": 1266
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "lane": "graph",
+      "col": 3,
+      "type": "backend",
+      "label": "Chọn cách trả lời",
+      "sublabel": "choose_response",
+      "tag": "Có thể dùng câu mẫu",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 321,
+          "end_line": 352
+        },
+        {
+          "path": "app/conversation/graph.py",
+          "line": 507,
+          "end_line": 558
+        }
+      ]
+    },
+    {
+      "id": "retrieve",
+      "lane": "graph",
+      "col": 4,
+      "type": "backend",
+      "label": "RAG tìm nguồn",
+      "sublabel": "_retrieve() bên trong",
+      "tag": "Lọc quyền; vector + từ khóa",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 507,
+          "end_line": 527
+        },
+        {
+          "path": "app/rag/retriever.py",
+          "line": 16,
+          "end_line": 31
+        },
+        {
+          "path": "app/rag/store.py",
+          "line": 194,
+          "end_line": 251
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "lane": "graph",
+      "col": 5,
+      "type": "security",
+      "label": "Nguồn / policy đủ?",
+      "sublabel": "Trong choose_response",
+      "tag": "Thiếu + strict → template",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 527,
+          "end_line": 558
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "lane": "fallback",
+      "col": 4,
+      "type": "backend",
+      "label": "Câu mẫu / fallback",
+      "sublabel": "Chào / thiếu nguồn",
+      "tag": "Bỏ qua model và check_output",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 540,
+          "end_line": 546
+        },
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1249,
+          "end_line": 1268
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "lane": "answer",
+      "col": 5,
+      "type": "backend",
+      "label": "Ghép prompt",
+      "sublabel": "Luật + lịch sử + nguồn",
+      "tag": "Bên trong call_model",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 948,
+          "end_line": 1008
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "lane": "answer",
+      "col": 4,
+      "type": "cloud",
+      "label": "LLM viết nháp",
+      "sublabel": "call_model → provider",
+      "tag": "Model theo cấu hình",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 948,
+          "end_line": 1008
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "lane": "answer",
+      "col": 3,
+      "type": "security",
+      "label": "Kiểm bản nháp",
+      "sublabel": "check_output",
+      "tag": "Citation / URL / luật đầu ra",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1200,
+          "end_line": 1219
+        },
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1267,
+          "end_line": 1269
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "lane": "answer",
+      "col": 2,
+      "type": "backend",
+      "label": "Chuẩn bị kết quả",
+      "sublabel": "prepare_result",
+      "tag": "action / reply_parts / outcome",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1222,
+          "end_line": 1241
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "lane": "answer",
+      "col": 1,
+      "type": "security",
+      "label": "Có phản hồi cần gửi?",
+      "sublabel": "Đọc action / parts",
+      "tag": "Graph END chưa có nghĩa đã gửi",
+      "sources": [
+        {
+          "path": "app/workers/processor.py",
+          "line": 151,
+          "end_line": 172
+        }
+      ]
+    },
+    {
+      "id": "none",
+      "lane": "delivery",
+      "col": 0,
+      "type": "backend",
+      "label": "Bot không gửi",
+      "sublabel": "action none / phần rỗng",
+      "tag": "Nhường nhân viên nếu handoff",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 1222,
+          "end_line": 1237
+        },
+        {
+          "path": "app/workers/processor.py",
+          "line": 153,
+          "end_line": 172
+        }
+      ]
+    },
+    {
+      "id": "outbox",
+      "lane": "delivery",
+      "col": 2,
+      "type": "database",
+      "label": "Lưu quyết định",
+      "sublabel": "Turn + outbox",
+      "tag": "Ghi trước khi giao phản hồi",
+      "sources": [
+        {
+          "path": "app/workers/processor.py",
+          "line": 153,
+          "end_line": 169
+        },
+        {
+          "path": "app/storage/repository.py",
+          "line": 428,
+          "end_line": 478
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "lane": "delivery",
+      "col": 3,
+      "type": "messagebus",
+      "label": "Giao phản hồi",
+      "sublabel": "Meta / kênh web",
+      "tag": "Theo dõi kết quả từng lần gửi",
+      "sources": [
+        {
+          "path": "app/workers/processor.py",
+          "line": 158,
+          "end_line": 172
+        },
+        {
+          "path": "app/workers/sender.py",
+          "line": 25,
+          "end_line": 100
+        }
+      ]
+    },
+    {
+      "id": "display",
+      "lane": "delivery",
+      "col": 4,
+      "type": "frontend",
+      "label": "Người dùng nhận",
+      "sublabel": "Kịch bản gửi thành công",
+      "tag": "Đã gửi khác đã đọc",
+      "sources": [
+        {
+          "path": "app/workers/processor.py",
+          "line": 161,
+          "end_line": 182
+        },
+        {
+          "path": "app/web/static/widget.js",
+          "line": 1,
+          "end_line": 20
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "lane": "observe",
+      "col": 2,
+      "type": "backend",
+      "label": "Langfuse: một turn",
+      "sublabel": "process-chat-turn",
+      "tag": "Tùy chọn · mặc định TẮT",
+      "sources": [
+        {
+          "path": "app/workers/processor.py",
+          "line": 119,
+          "end_line": 150
+        },
+        {
+          "path": "app/observability/tracing.py",
+          "line": 154,
+          "end_line": 195
+        },
+        {
+          "path": "app/config/settings.py",
+          "line": 238,
+          "end_line": 243
+        }
+      ]
+    },
+    {
+      "id": "observations",
+      "lane": "observe",
+      "col": 1,
+      "type": "database",
+      "label": "Dấu vết từng việc",
+      "sublabel": "retriever / generation",
+      "tag": "guardrail / tool; không log chat mặc định",
+      "sources": [
+        {
+          "path": "app/conversation/graph.py",
+          "line": 653,
+          "end_line": 674
+        },
+        {
+          "path": "app/conversation/graph.py",
+          "line": 987,
+          "end_line": 1008
+        },
+        {
+          "path": "app/workers/processor.py",
+          "line": 158,
+          "end_line": 179
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "lane": "observe",
+      "col": 0,
+      "type": "backend",
+      "label": "Quản trị đánh giá",
+      "sublabel": "admin_rating",
+      "tag": "Score khác trace thành công",
+      "sources": [
+        {
+          "path": "app/admin/service.py",
+          "line": 76,
+          "end_line": 101
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "documents--parse",
+      "from": "documents",
+      "to": "parse",
+      "variant": "default"
+    },
+    {
+      "id": "parse--chunk",
+      "from": "parse",
+      "to": "chunk",
+      "variant": "default"
+    },
+    {
+      "id": "chunk--embed",
+      "from": "chunk",
+      "to": "embed",
+      "variant": "default"
+    },
+    {
+      "id": "embed--corpus",
+      "from": "embed",
+      "to": "corpus",
+      "variant": "default"
+    },
+    {
+      "id": "corpus--retrieve",
+      "from": "corpus",
+      "to": "retrieve",
+      "variant": "dashed",
+      "label": "Tra kho",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "other_sources--retrieve",
+      "from": "other_sources",
+      "to": "retrieve",
+      "variant": "dashed",
+      "label": "Theo policy",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "user--api",
+      "from": "user",
+      "to": "api",
+      "variant": "default"
+    },
+    {
+      "id": "api--queue",
+      "from": "api",
+      "to": "queue",
+      "variant": "default"
+    },
+    {
+      "id": "queue--worker",
+      "from": "queue",
+      "to": "worker",
+      "variant": "default"
+    },
+    {
+      "id": "worker--run",
+      "from": "worker",
+      "to": "run",
+      "variant": "default"
+    },
+    {
+      "id": "run--load",
+      "from": "run",
+      "to": "load",
+      "variant": "default"
+    },
+    {
+      "id": "load--handoff",
+      "from": "load",
+      "to": "handoff",
+      "variant": "default"
+    },
+    {
+      "id": "run--checkpoint",
+      "from": "run",
+      "to": "checkpoint",
+      "variant": "dashed",
+      "label": "Có saver"
+    },
+    {
+      "id": "checkpoint--run",
+      "from": "checkpoint",
+      "to": "run",
+      "variant": "dashed",
+      "label": "Snapshot / resume",
+      "role": "return"
+    },
+    {
+      "id": "handoff--history",
+      "from": "handoff",
+      "to": "history",
+      "variant": "default",
+      "label": "Tiếp tục"
+    },
+    {
+      "id": "handoff--result",
+      "from": "handoff",
+      "to": "result",
+      "variant": "security",
+      "label": "Đã handoff",
+      "role": "branch"
+    },
+    {
+      "id": "history--choose",
+      "from": "history",
+      "to": "choose",
+      "variant": "default"
+    },
+    {
+      "id": "choose--retrieve",
+      "from": "choose",
+      "to": "retrieve",
+      "variant": "default",
+      "label": "Cần nguồn"
+    },
+    {
+      "id": "choose--template",
+      "from": "choose",
+      "to": "template",
+      "variant": "security",
+      "label": "Có câu mẫu",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "retrieve--gate",
+      "from": "retrieve",
+      "to": "gate",
+      "variant": "default"
+    },
+    {
+      "id": "gate--template",
+      "from": "gate",
+      "to": "template",
+      "variant": "security",
+      "label": "Thiếu + strict",
+      "role": "branch"
+    },
+    {
+      "id": "gate--prompt",
+      "from": "gate",
+      "to": "prompt",
+      "variant": "emphasis",
+      "label": "route llm",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "prompt--llm",
+      "from": "prompt",
+      "to": "llm",
+      "variant": "emphasis"
+    },
+    {
+      "id": "llm--guard",
+      "from": "llm",
+      "to": "guard",
+      "variant": "emphasis"
+    },
+    {
+      "id": "guard--result",
+      "from": "guard",
+      "to": "result",
+      "variant": "emphasis"
+    },
+    {
+      "id": "result--action",
+      "from": "result",
+      "to": "action",
+      "variant": "emphasis"
+    },
+    {
+      "id": "template--result",
+      "from": "template",
+      "to": "result",
+      "variant": "security",
+      "label": "Không gọi LLM",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "action--none",
+      "from": "action",
+      "to": "none",
+      "variant": "security",
+      "label": "Không có parts",
+      "role": "branch"
+    },
+    {
+      "id": "action--outbox",
+      "from": "action",
+      "to": "outbox",
+      "variant": "emphasis",
+      "label": "Có parts"
+    },
+    {
+      "id": "outbox--send",
+      "from": "outbox",
+      "to": "send",
+      "variant": "emphasis"
+    },
+    {
+      "id": "send--display",
+      "from": "send",
+      "to": "display",
+      "variant": "emphasis",
+      "label": "Gửi thành công"
+    },
+    {
+      "id": "worker--trace",
+      "from": "worker",
+      "to": "trace",
+      "variant": "dashed",
+      "label": "Khi bật tracing",
+      "role": "async"
+    },
+    {
+      "id": "trace--observations",
+      "from": "trace",
+      "to": "observations",
+      "variant": "dashed",
+      "label": "Quan sát"
+    },
+    {
+      "id": "feedback--trace",
+      "from": "feedback",
+      "to": "trace",
+      "variant": "dashed",
+      "label": "Gắn score"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Cách đọc cho người mới",
+      "items": [
+        "Đọc trái sang phải theo từng dải; các mũi tên nối giữa dải là cùng một công việc.",
+        "A chuẩn bị kho trước; B–E xử lý mỗi tin. F quan sát khi được bật, không chặn đường trả lời.",
+        "Bấm từng ô để xem nguồn code; phóng to để đọc tag. Bật Chạy luồng để xem chuyển động."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Giữ đúng nghĩa của source",
+      "items": [
+        "RAG diễn ra trong choose_response; ghép prompt trong call_model. Các ô giải thích không phải node mới.",
+        "RRF hiện chỉ duyệt vec_rows; lexical-only có thể bị bỏ. Union/reranker chưa được đưa vào luồng hiện tại.",
+        "Trọng tâm là hỏi đáp văn bản/RAG. Các nhánh Toán, ảnh, tệp và bài viết chuyên biệt đã lược giản."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Lưu gì, bảo đảm đến đâu?",
+      "items": [
+        "Lịch sử hội thoại từ store riêng; checkpoint theo turn:{turn_id}, chỉ có khi cấu hình saver.",
+        "Resume khôi phục node còn chờ; không bắt buộc chạy lại từ load_state.",
+        "Checkpoint không bảo đảm exactly-once khi gửi ra Meta. Outbox, retry và receipt là lớp khác."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Langfuse và giới hạn bằng chứng",
+      "items": [
+        "Langfuse mặc định tắt; capture content mặc định tắt. Có SDK không chứng minh có trace live.",
+        "Root của turn có retriever / generation / guardrail / tool theo nhánh thực sự chạy.",
+        "Đây là sơ đồ từ source 50e9956, không phải bản ghi runtime hoặc benchmark. Trace tốt vẫn cần đánh giá claim/citation riêng."
+      ]
+    }
+  ]
+}

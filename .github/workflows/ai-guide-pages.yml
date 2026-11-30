@@ -55,12 +55,14 @@ jobs:
               'index.html', 'guide.css', 'content.js', 'guide.js',
               'beginner.css', 'beginner.js',
               'architecture.svg', 'architecture.png',
+              'full-flow.html', 'full-flow.svg', 'full-flow.png',
           )
           for name in public_files:
               path = source / name
               assert path.is_file() and not path.is_symlink(), name
               shutil.copyfile(path, output / name)
           ET.parse(source / 'architecture.svg')
+          ET.parse(source / 'full-flow.svg')
           manifest = json.loads((source / 'version.json').read_text())
           manifest['sourceCommit'] = os.environ['GITHUB_SHA']
           manifest['sha256'] = {

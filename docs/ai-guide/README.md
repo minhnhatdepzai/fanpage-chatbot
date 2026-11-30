@@ -11,6 +11,14 @@ python3 -m http.server 4311 --bind 127.0.0.1 --directory docs/ai-guide
 
 ## Nội dung
 
+- **Một sơ đồ chung lớn:** [mở bản tương tác](full-flow.html),
+  [PNG](full-flow.png), [SVG](full-flow.svg). Có 31 khối và 34 đường nối:
+  ingestion, API/queue/worker, LangGraph, RAG, LLM, kiểm đầu ra, giao tin,
+  handoff, thiếu nguồn, checkpoint/resume và Langfuse tùy chọn. Bản đồ tách
+  một số bước bên trong node để giải thích, không tạo thêm node backend.
+  Có phóng to, kéo, chạy/dừng chuyển động, tìm bước và bấm xem source.
+  Nội dung sơ đồ/các nút chính bằng tiếng Việt; một số menu khám phá nâng
+  cao của viewer còn tiếng Anh. Trên điện thoại, nên phóng to và kéo xem.
 - Phần **Học từ số 0** ngay đầu trang: 12 bài nền tảng, cùng một ví dụ trung
   tâm học giả định từ frontend/API/database đến RAG, LLM, LangGraph, Langfuse,
   đo chất lượng, xử lý lỗi và cách kể lại khi phỏng vấn. Nội dung bài là HTML
@@ -74,6 +82,8 @@ khách hàng thật tới dịch vụ ngoài để dựng/trình diễn trang.
 Workflow `.github/workflows/ai-guide-pages.yml` xuất bản bằng GitHub Pages,
 chỉ đóng gói HTML/CSS/JS của guide, SVG/PNG, `.nojekyll` và version manifest.
 Allowlist gồm cả `beginner.js` và `beginner.css` của phần học từ đầu.
+Sơ đồ lớn chỉ phát hành `full-flow.html`, `full-flow.svg`, `full-flow.png`;
+candidate JSON, provenance và báo cáo kiểm tra không vào gói public.
 Nó không đóng gói backend, config, database, model, README hay deploy script.
 `version.json` chứa source commit phát hành và SHA-256 để kiểm đúng revision.
 
@@ -112,3 +122,27 @@ Meta delivery, thiết bị Android/iOS thật hoặc cloud Langfuse.
   desktop/mobile cho phần mở đầu, bài học và flow. PDF A4 xuất thử 38 trang.
 - Bằng chứng: `beginner-qa-results.json`, ảnh `beginner-*` và
   `fanpage-ai-beginner-fieldnotes.pdf` trong thư mục evidence trên.
+
+### Sơ đồ tổng thể — 2026.11.30.3
+
+Candidate được lưu ở `full-flow.workflow.json`. Tạo lại bằng Archify 3.2.0:
+
+```bash
+node /home/admin123/.codex/skills/archify/bin/archify.mjs finalize workflow \
+  docs/ai-guide/full-flow.workflow.json docs/ai-guide/full-flow.html \
+  --repo-root . --quality showcase --json
+```
+
+Trong môi trường này, browser-check dùng Chromium của Playwright qua biến
+`ARCHIFY_CHROME`; Chromium Snap không đọc được file snapshot tạm. Không sửa
+source/runtime Archify hoặc backend để vượt kiểm. Gate validate/deliver/check/
+browser-check đều đạt; cảnh báo localization là các công cụ viewer chưa dịch
+đủ, không phải lỗi sơ đồ. Đã xem bản sáng/tối desktop và ảnh xuất toàn bộ.
+25 kiểm tra browser bổ sung đạt: 31 node/34 edge và các nhánh quan trọng,
+motion/pause, chọn khối/source, tìm kiếm, theme, containment 320/390px,
+preview/đường mở từ trang học, phần nội dung cũ và HTML offline. Bản đồ dày
+được thiết kế đọc trên desktop bằng zoom/pan; ở mobile ảnh tổng thể thu nhỏ,
+có thể dùng bản PNG/SVG để xem toàn cảnh. Không tuyên bố đã kiểm thiết bị thật.
+Các file PNG/SVG được tải qua menu export chính thức của viewer để giữ đầy đủ
+nội dung và loại phần điều khiển tạm thời. Diagram/animation là luồng giải
+thích theo source, không phải trace chạy bot thật.
