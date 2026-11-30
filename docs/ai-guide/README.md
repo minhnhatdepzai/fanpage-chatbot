@@ -11,6 +11,16 @@ python3 -m http.server 4311 --bind 127.0.0.1 --directory docs/ai-guide
 
 ## Nội dung
 
+- Phần **Học từ số 0** ngay đầu trang: 12 bài nền tảng, cùng một ví dụ trung
+  tâm học giả định từ frontend/API/database đến RAG, LLM, LangGraph, Langfuse,
+  đo chất lượng, xử lý lỗi và cách kể lại khi phỏng vấn. Nội dung bài là HTML
+  tĩnh, đọc được ngay cả khi JavaScript bị tắt.
+- Hai đường cơ bản tách biệt: chuẩn bị kho nguồn và xử lý lúc nhận câu hỏi.
+  Player cho ba tình huống có nguồn (10 bước), thiếu nguồn (8 bước) và handoff
+  đã bật (5 bước). Mỗi bước có đầu vào, xử lý, đầu ra, lý do, từ mới, bài liên
+  quan và điều có thể quan sát. Chạy chậm mỗi 10 giây hoặc bấm thủ công; có
+  nút bước tiếp ở cuối bài cho màn hình nhỏ.
+- Sáu câu tự kiểm tra có giải thích cho cả đáp án đúng/sai, thử lại được.
 - Sơ đồ tổng quan tải được bằng `architecture.svg`/`architecture.png`.
 - Tám walkthrough, tổng cộng 54 bước: end-to-end turn, ingestion, retrieval,
   LLM, graph, resume/checkpoint, Langfuse và evaluation. Có chạy/dừng, tốc độ,
@@ -63,6 +73,7 @@ khách hàng thật tới dịch vụ ngoài để dựng/trình diễn trang.
 
 Workflow `.github/workflows/ai-guide-pages.yml` xuất bản bằng GitHub Pages,
 chỉ đóng gói HTML/CSS/JS của guide, SVG/PNG, `.nojekyll` và version manifest.
+Allowlist gồm cả `beginner.js` và `beginner.css` của phần học từ đầu.
 Nó không đóng gói backend, config, database, model, README hay deploy script.
 `version.json` chứa source commit phát hành và SHA-256 để kiểm đúng revision.
 
@@ -87,3 +98,17 @@ checkpoint demo, trace privacy/cases, search/filter/progress, timer, print,
 offline, keyboard và widths 320/390/768/1024/1440. Đây là kiểm trang học trên
 Chromium Linux với viewport mô phỏng, không phải test runtime chatbot/model,
 Meta delivery, thiết bị Android/iOS thật hoặc cloud Langfuse.
+
+### Bản mở rộng cho người mới — 2026.11.30.2
+
+- 103 kiểm tra browser local đạt cho bài nền tảng, cả 23 bước thuộc ba tình
+  huống, quiz đúng/sai, chạy/dừng/đổi tình huống, reduced motion, dừng ngoài
+  màn hình, print restoration, offline và các phần thực hành/câu hỏi cũ.
+- Bảy kiểm tra bổ sung đạt sau khi thêm nút ở cuối bài: next/previous, giới
+  hạn bước, đưa tiêu đề mới về vùng nhìn được và không tràn ở 320px. Đã mở
+  riêng browser context tắt JavaScript để kiểm đủ 12 bài và mở bài bằng
+  HTML details thuần.
+- Viewport Chromium Linux: 320, 390, 768, 1024 và 1440px; đã xem screenshot
+  desktop/mobile cho phần mở đầu, bài học và flow. PDF A4 xuất thử 38 trang.
+- Bằng chứng: `beginner-qa-results.json`, ảnh `beginner-*` và
+  `fanpage-ai-beginner-fieldnotes.pdf` trong thư mục evidence trên.

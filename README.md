@@ -18,8 +18,9 @@ Tiến độ chi tiết và việc còn dở: [docs/progress.md](docs/progress.m
 
 **Sổ tay RAG · LLM · LangGraph · Langfuse:**
 [Mở trang công khai](https://minhnhatdepzai.github.io/fanpage-chatbot/) hoặc
-[bản HTML offline](docs/ai-guide/index.html). Có tám luồng chuyển động, ví dụ
-đầu vào/đầu ra, lab RRF và quyền nguồn, graph phân nhánh/checkpoint, đọc trace
+[bản HTML offline](docs/ai-guide/index.html). Có 12 bài từ số 0, luồng cơ bản
+cho ba tình huống và sáu câu tự kiểm tra. Phần đào sâu có tám luồng chuyển
+động, ví dụ đầu vào/đầu ra, lab RRF và quyền nguồn, graph phân nhánh/checkpoint, đọc trace
 Langfuse và 48 câu hỏi phỏng vấn đào sâu. Các lab dùng dữ liệu giả, phân biệt
 code đang có với kiến trúc đề xuất và không gọi model/tài khoản Langfuse thật.
 GitHub Actions chỉ phát hành các file tĩnh của guide; xem

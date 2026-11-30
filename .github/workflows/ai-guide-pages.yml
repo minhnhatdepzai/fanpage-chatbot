@@ -38,6 +38,7 @@ jobs:
         run: |
           node --check docs/ai-guide/content.js
           node --check docs/ai-guide/guide.js
+          node --check docs/ai-guide/beginner.js
           node --check docs/ai-guide/deploy-pages.mjs
           python3 - <<'PY'
           import hashlib
@@ -52,6 +53,7 @@ jobs:
           output.mkdir()
           public_files = (
               'index.html', 'guide.css', 'content.js', 'guide.js',
+              'beginner.css', 'beginner.js',
               'architecture.svg', 'architecture.png',
           )
           for name in public_files:
